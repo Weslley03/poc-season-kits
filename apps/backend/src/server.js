@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const askToIa = require('./ai-service');
 
-const app = express(); app.use(cors()); app.use(express.json());
+const app = express(); app.use(cors()); app.use(express.json({ limit: '5mb' }));
 
 app.get('/health', (req, res) => res.json({
   ok: true
@@ -23,16 +23,16 @@ app.post('/season/advance', async (req, res) => {
   }
 });
 
-app.post('/save-kit', express.json({ limit: '10mb' }), (req, res) => {
+app.post('/save-kit', (req, res) => {
   const { club, season, type, image } = req.body;
 
-  const base64Data = image.replace(/^data:image\/png;base64,/, '');
+  const base64Data = image.replace(/^data:image\/\w+;base64,/, '');
   const dir = path.resolve(`./assets/kits/${season}/${club}`);
 
   fs.mkdirSync(dir, { recursive: true });
 
   fs.writeFileSync(
-    `${dir}/${type}.png`,
+    `${dir}/${type}.jpg`,
     base64Data,
     'base64'
   );
