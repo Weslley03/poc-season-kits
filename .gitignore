@@ -1,0 +1,20 @@
+dist/
+build/
+
+# dependências
+node_modules/
+**/node_modules/
+
+# arquivos sensíveis
+.env
+*.env
+
+# backend
+**/backend/assets/
+**/frontend/src/config/club.config.ts
+
+# logs
+*.log
+
+# sistema
+.DS_Store

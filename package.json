@@ -1,0 +1,12 @@
+{
+  "name": "football-kit-poc",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "echo run apps separately",
+    "build": "echo build"
+  }
+}
